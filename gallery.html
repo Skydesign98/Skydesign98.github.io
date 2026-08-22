@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Gallery - Chalith Rathnayaka</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <a href="index.html" class="logo"> Portfolio</a>
+        <nav class="navbar">
+            <a href="index.html" style="--i:1"> Home</a>
+            <a href="about.html" style="--i:2"> About</a>
+            <a href="index.html#Portfolio" style="--i:3" class="active"> Gallery</a>
+            <a href="index.html#Contact" style="--i:5"> Contact</a>
+        </nav>
+    </header>
+
+    <!-- Gallery Section -->
+
+    <section class="gallery-wrapper" style="padding-top: 130px;">
+        <div class="gallery-header" style="max-width: 1200px; margin: 0 auto 40px; padding: 0 20px;">
+
+            <!-- Header Top Bar: Left (Title) & Right (Back Button) -->
+
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                <h1 id="gallery-title" style="font-size: 40px; margin: 0;">Design <span>Gallery</span></h1>
+
+                <!-- Side-aligned Back to Home Button -->
+
+                <a href="index.html#Portfolio" class="btn-box"
+                    style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: auto; padding: 10px 22px; margin: 0;">
+                    <i class='bx bx-left-arrow-alt' style="font-size: 24px;"></i> Back to Home
+                </a>
+            </div>
+
+            <!-- Category Description (White Color & Pahalata Karala) -->
+
+            <p id="gallery-desc"
+                style="color: #ffffff; font-size: 17px; margin-top: 35px; font-weight: 400; line-height: 1.6; max-width: 800px;">
+            </p>
+
+        </div>
+
+        <!-- Dynamic Grid Images -->
+
+        <div class="gallery-grid" id="gallery-container">
+            <!-- Images JS එකෙන් render වෙයි -->
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="last-text">
+            <p>Developed with RMC Sandaruwan © 2025</p>
+        </div>
+        <a href="#" class="top"> <i class='bx bx-up-arrow-alt'></i></a>
+    </footer>
+
+    <!-- Image Switching Logic -->
+    <script>
+        // Category Descriptions & Images Data Store
+        const projectGalleries = {
+            'business-card': {
+                title: 'Business Card <span>Designs</span>',
+                desc: 'Professional & modern double-sided business card designs tailored for corporate & personal branding.',
+                images: ['image/bc.jpeg', 'image/bc1.jpeg', 'image/bc2.jpeg', 'image/bc3.jpeg']
+            },
+            'book-cover': {
+                title: 'Book Cover <span>Designs</span>',
+                desc: 'Creative, high-resolution book cover and ebook layout artworks for authors and publishers.',
+                images: ['image/bcp.jpeg', 'image/bcp1.jpeg', 'image/bcp2.jpeg']
+            },
+            'cv-design': {
+                title: 'Professional CV <span>Designs</span>',
+                desc: 'Clean, modern, and high-impact resume layouts designed to make your job application stand out.',
+                images: ['image/cv.jpeg', 'image/cv1.jpeg', 'image/cv2.jpeg']
+            },
+            'social-media': {
+                title: 'Social Media <span>Posts</span>',
+                desc: 'Eye-catching promotional posts and story graphics optimized for Facebook, Instagram, and TikTok.',
+                images: ['image/smd.jpeg', 'image/smd1.jpeg', 'image/smd2.jpeg', 'image/smd3.jpeg']
+            },
+            'banner-design': {
+                title: 'Banner & Poster <span>Designs</span>',
+                desc: 'Large format promotional banners, web headers, and print-ready advertisement posters.',
+                images: ['image/banner.jpeg', 'image/banner1.jpeg', 'image/banner2.jpeg']
+            },
+            'logo-design': {
+                title: 'Logo & Brand <span>Identities</span>',
+                desc: 'Unique vector logos and visual identity packages created to represent your brand image.',
+                images: ['image/logo.jpeg', 'image/logo1.jpeg', 'image/logo2.jpeg']
+            }
+        };
+
+        // Get Link Query Parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const category = urlParams.get('type') || 'business-card';
+
+        const titleEl = document.getElementById('gallery-title');
+        const descEl = document.getElementById('gallery-desc');
+        const container = document.getElementById('gallery-container');
+
+        if (projectGalleries[category]) {
+            // Category Title සහ Description dynamic ලෙස set කිරීම
+            titleEl.innerHTML = projectGalleries[category].title;
+            descEl.innerText = projectGalleries[category].desc;
+
+            // Aspect Ratio Class එක grid එකට එකතු කිරීම
+            container.className = `gallery-grid category-${category}`;
+
+            // Load images
+            projectGalleries[category].images.forEach(imgSrc => {
+                const item = document.createElement('div');
+                item.className = 'gallery-card';
+                item.innerHTML = `<img src="${imgSrc}" onerror="this.src='image/portfoliodp.jpeg'" alt="Design Sample">`;
+                container.appendChild(item);
+            });
+        }
+    </script>
+</body>
+
+</html>
